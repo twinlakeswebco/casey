@@ -1,0 +1,16 @@
+services:
+  stem-studio:
+    build:
+      context: ..
+      dockerfile: playpart-src/Dockerfile
+    ports:
+      - "127.0.0.1:8766:8766"
+    environment:
+      STUDIO_TOKEN: "${STUDIO_TOKEN:-}"
+      STUDIO_ALLOWED_ORIGINS: "${STUDIO_ALLOWED_ORIGINS:-https://casey-stem-studio.pages.dev}"
+      DEMUCS_SHIFTS: "${DEMUCS_SHIFTS:-1}"
+    volumes:
+      - studio-data:/data
+    restart: unless-stopped
+volumes:
+  studio-data:
