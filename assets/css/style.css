@@ -147,7 +147,7 @@ strong { color: var(--brand-charcoal); font-weight: 600; }
 main p a { color: var(--orange-accessible); }
 main p a:hover { color: var(--orange-extra-deep); }
 
-.portrait { width: 100%; max-width: 440px; height: auto; margin: -1rem auto 0; aspect-ratio: 4 / 5; object-fit: cover; }
+.portrait { width: 100%; max-width: 440px; height: auto; margin: -1rem auto 0; }
 
 .buttons { display: grid; gap: .75rem; max-width: 320px; margin: 0 auto 1.5rem; }
 .button {

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" preserveAspectRatio="xMidYMid slice">
-<path fill="#f47a3c" d="M0 0h960v1200H0z"/><circle cx="610" cy="560" r="190" fill="#f6f1e8"/>
-<path fill="#d6602a" d="M0 690c150-90 290-100 440-40s330 50 520-60v610H0z"/>
-<path fill="#64745a" d="M0 830c190-70 360-20 520 30s300 40 440-40v380H0z"/>
-<path fill="#55634a" d="M0 960c210-20 330 70 520 60s310-90 440-80v260H0z"/>
-<path fill="#242424" d="M0 1110c260-50 560 40 960-30v120H0z"/></svg>
