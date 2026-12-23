@@ -1,98 +1,59 @@
-//! Pocket Check audio engine — Web Audio API metronome
-//! Code by Twin Lakes Web Co.
-
-/**
- * Metronome engine using the Web Audio API.
- * Generates sample-accurate clicks with adjustable tempo, volume, and
- * an accented first beat. All audio runs entirely in the browser.
- */
+// <!-- Code by Twin Lakes Web Co. -->
+// All clicks are scheduled in Web Audio's seconds-based clock, not Date.now().
 export class Metronome {
-  /** @param {HTMLAudioElement|AudioContext} ctx */
-  constructor(ctx) {
-    this.ctx = ctx instanceof AudioContext ? ctx : new AudioContext();
-    this.gain = this.ctx.createGain();
-    this.gain.connect(this.ctx.destination);
-    this.gain.gain.value = 0.3; // default volume
-
-    this.beatIndex = 0;
-    this.isRunning = false;
-    this.tempo = 120; // BPM
-    this.timeSignature = 4; // beats per measure
-    this.beatPeriod = (60 / this.tempo) * 1000; // ms
-    this.accentBeat = 0; // which beat is accented (0-indexed)
+  constructor() { this.ctx = null; this.output = null; this.nodes = new Set(); }
+  async unlock() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('This browser does not support Web Audio.');
+    if (!this.ctx || this.ctx.state === 'closed') {
+      this.ctx = new Audio({ latencyHint: 'interactive' });
+      this.output = this.ctx.createGain();
+      this.output.connect(this.ctx.destination);
+    }
+    await this.ctx.resume();
+    if (this.ctx.state !== 'running') throw new Error('Sound could not start. Tap Start again.');
   }
-
-  /** Set tempo in BPM */
-  setTempo(bpm) {
-    this.tempo = Math.max(40, Math.min(240, bpm));
-    this.beatPeriod = (60 / this.tempo) * 1000;
-    this._updateGain();
+  start(spec, volume) {
+    this.stop();
+    const ctx = this.ctx;
+    if (!ctx || ctx.state !== 'running') throw new Error('Audio is not running.');
+    this.output.gain.setValueAtTime(Math.max(0, Math.min(1, volume)) * .65, ctx.currentTime);
+    const first = ctx.currentTime + .35;
+    const step = spec.interval / 1000;
+    for (let i = 0; i < spec.countIn; i++) {
+      const time = first + i * step;
+      const osc = ctx.createOscillator(), envelope = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = i % 4 === 0 ? 1400 : 930;
+      envelope.gain.setValueAtTime(.0001, time);
+      envelope.gain.exponentialRampToValueAtTime(i % 4 === 0 ? .8 : .45, time + .003);
+      envelope.gain.exponentialRampToValueAtTime(.0001, time + .045);
+      osc.connect(envelope).connect(this.output);
+      this.nodes.add(osc);
+      osc.onended = () => { osc.disconnect(); envelope.disconnect(); this.nodes.delete(osc); };
+      osc.start(time); osc.stop(time + .05);
+    }
+    return { first, silence: first + spec.countIn * step };
   }
-
-  /** Set volume (0.0 - 1.0) */
-  setVolume(volume) {
-    this.gain.gain.value = Math.max(0, Math.min(1, volume));
+  // Convert DOM event time to the audio output clock. The timestamp pair tracks
+  // actual output when available; fall back to estimated browser latency.
+  at(perfTime = performance.now()) {
+    const ctx = this.ctx;
+    const stamp = ctx.getOutputTimestamp?.();
+    if (stamp && stamp.performanceTime > 0 && stamp.contextTime > 0 &&
+        Math.abs(perfTime - stamp.performanceTime) < 3000) {
+      return stamp.contextTime + (perfTime - stamp.performanceTime) / 1000;
+    }
+    return ctx.currentTime + (perfTime - performance.now()) / 1000
+      - (ctx.baseLatency || 0) - (ctx.outputLatency || 0);
   }
-
-  /** Set which beat gets the accent (0-indexed) */
-  setAccentBeat(index) {
-    this.accentBeat = index % this.timeSignature;
-  }
-
-  /** Start the metronome */
-  start() {
-    if (this.isRunning) return;
-    this.isRunning = true;
-    this.beatIndex = 0;
-
-    // User gesture required for iOS — must be called after a click/tap
-    this._scheduleNextBeat(Date.now());
-  }
-
-  /** Stop the metronome and cancel pending beats */
   stop() {
-    this.isRunning = false;
-    this.ctx.clearTimeout(this._timerId);
+    for (const osc of this.nodes) { try { osc.stop(); } catch {} }
+    this.nodes.clear();
   }
-
-  /** Pause (keeps state, can resume) */
-  pause() {
-    this.isRunning = false;
-  }
-
-  _updateGain() {
-    // Re-apply volume after tempo change (some contexts need this)
-    this.gain.gain.value = Math.max(0, Math.min(1, this.gain.gain.value));
-  }
-
-  _scheduleNextBeat(now) {
-    if (!this.isRunning) return;
-
-    const isAccent = this.beatIndex === this.accentBeat;
-    this._playBeat(isAccent, now);
-
-    this.beatIndex = (this.beatIndex + 1) % this.timeSignature;
-    const nextTime = now + this.beatPeriod;
-
-    // Use requestTimeout for scheduling; in production use
-    // ctx.createTimeout or setTimeout with AudioContext currentTime
-    this._timerId = this.ctx.setTimeout(
-      () => this._scheduleNextBeat(Date.now()),
-      Math.max(0, nextTime - Date.now())
-    );
-  }
-
-  /** Generate a click — accented vs regular */
-  _playBeat(isAccent, now) {
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-
-    osc.type = isAccent ? "square" : "sine";
-    osc.frequency.setValueAtTime(isAccent ? 440 : 220, now);
-    gain.gain.setValueAtTime(isAccent ? 0.3 : 0.15, now);
-
-    osc.connect(gain).connect(this.gain);
-    osc.start(now);
-    osc.stop(now + 0.05); // short click
-  }
+}
+export function eventTime(event) {
+  const now = performance.now();
+  let time = event.timeStamp;
+  if (time > 1e12) time -= performance.timeOrigin;
+  return Number.isFinite(time) && Math.abs(time - now) < 2000 ? time : now;
 }

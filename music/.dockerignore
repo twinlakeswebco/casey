@@ -1,0 +1,10 @@
+# The Stem Studio Docker build only requires these two paths.
+**
+!playpart-src/
+!playpart-src/backend/
+!playpart-src/backend/**
+!playpart-src/Dockerfile
+!playpart/
+!playpart/**
+**/__pycache__
+**/*.pyc

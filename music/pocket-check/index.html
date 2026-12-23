@@ -5,58 +5,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf8f3">
-  <meta name="description" content="Test your rhythm: tap along, then keep the tempo when the metronome goes silent.">
+  <meta name="description" content="Practice your internal clock. Keep a steady rhythm after the metronome goes silent.">
   <title>Pocket Check | Casey Keown</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://caseykeown.com/music/pocket-check/">
+  <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Code by Twin Lakes Web Co. -->
-  <div class="page">
-    <header class="header">
-      <h1><img src="logo.svg" alt="Casey Keown" class="logo">Pocket Check</h1>
-      <p class="subtitle">Test your rhythmic consistency</p>
-    </header>
+  <a class="skip" href="#main">Skip to game</a>
+  <header class="header">
+    <a class="back" href="..//">← Music</a>
+    <a class="brand" href="../../"><img src="../../assets/img/logo.png" alt="Casey Keown — home"></a>
+    <a class="back desktop-link" href="../../">Home</a>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div>
+        <h1>Pocket <em>Check.</em></h1>
+        <p>Hear the beat. Keep it going when the click drops out.</p>
+      </div>
+      <div class="best" aria-label="Personal best across all practice sessions">
+        <span>Personal best</span><strong id="bestScore">—</strong>
+        <small id="bestCaption">Complete your first run</small>
+      </div>
+    </div>
 
-    <main class="content">
-      <section class="controls">
-        <div class="difficulty-selector">
-          <label>Difficulty</label>
-          <select id="difficultySelect">
+    <!-- Code by Twin Lakes Web Co. -->
+    <div class="practice-layout">
+      <section class="settings panel" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle">Set your challenge</h2>
+        <button type="button" id="settingsToggle" class="settings-toggle" aria-controls="settingsBody" aria-expanded="false"><span><strong>Challenge settings</strong><small id="settingsSummary">Intermediate · 100 BPM · 20 sec</small></span><span class="chevron" aria-hidden="true">⌄</span></button>
+        <div id="settingsBody" class="settings-body">
+        <fieldset id="settingsFieldset">
+          <legend class="sr-only">Challenge settings</legend>
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
             <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
+            <option value="intermediate" selected>Intermediate</option>
             <option value="advanced">Advanced</option>
             <option value="expert">Expert</option>
-            <option value="custom">Custom</option>
+            <option value="custom">Custom practice</option>
           </select>
-        </div>
-
-        <div class="tempo-control">
-          <label>Tempo (BPM)</label>
-          <input type="range" id="tempoSlider" min="40" max="240" step="1" value="120">
-          <span id="tempoValue">120</span>
-        </div>
-
-        <div class="silence-duration" id="silenceDurationRow">
-          <label>Silence duration</label>
-          <span id="silenceValue">10</span>
-          <small>seconds</small>
+          <div class="setting-line tempo-line">
+            <label for="tempoRange">Tempo</label>
+            <div class="tempo-number"><input type="number" id="tempoNumber" min="40" max="240" value="100" step="1" aria-label="Tempo in BPM"><span>BPM</span></div>
+          </div>
+          <input type="range" id="tempoRange" min="40" max="240" step="1" value="100" aria-label="Tempo in BPM">
+          <div class="range-ends"><span>40</span><span>240</span></div>
+          <div class="setting-line"><span>Audible count-in</span><strong id="countInInfo">8 beats</strong></div>
+          <div class="setting-line"><span>Silent interval</span><strong id="silenceInfo">20 sec</strong></div>
+          <div id="customSettings" class="custom-settings" hidden>
+            <label for="countIn">Audible beats</label>
+            <select id="countIn"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select>
+            <label for="seconds">Silent seconds (5–120)</label>
+            <input type="number" id="seconds" min="5" max="120" value="20">
+          </div>
+          <label for="volume" class="setting-line">Click volume <span id="volumeLabel">70%</span></label>
+          <input type="range" id="volume" min="0" max="100" value="70" aria-label="Click volume">
+          <label for="ranked" class="ranked"><input type="checkbox" id="ranked" disabled> Ranked challenge</label>
+          <small id="rankedHelp">Global leaderboard is not connected yet.</small>
+        </fieldset>
+        <p class="settings-tip">Practice with a speaker or wired headphones for the most accurate timing.</p>
         </div>
       </section>
 
-      <section class="game-area">
-        <div class="tap-area" id="tapArea">
-          <div class="tap-feedback" id="tapFeedback"></div>
+      <section class="game panel" aria-labelledby="phaseTitle">
+        <div class="game-top">
+          <div><span id="phaseLabel" class="phase-label">READY</span><h2 id="phaseTitle">Find your pocket</h2></div>
+          <span id="gameTempo" class="game-tempo">100 <small>BPM</small></span>
         </div>
-        <div class="metronome-indicator" id="metronomeIndicator"></div>
+        <div class="stage">
+          <button type="button" class="tap-pad" id="tapPad" aria-label="Start challenge">
+            <span class="pad-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <strong id="padLabel">START</strong>
+            <span id="padHint">Tap or press Space</span>
+          </button>
+        </div>
+        <div class="game-bottom">
+          <div class="game-status" aria-live="polite" id="gameStatus">Tap in time with the click, then keep tapping through the silence.</div>
+          <button type="button" id="stop" class="secondary" disabled>Stop</button>
+        </div>
       </section>
-    </main>
+    </div>
 
-    <footer class="footer">
-      <p>Press <kbd>Space</kbd> or tap to begin</p>
-    </footer>
-  </div>
+    <section id="results" class="panel results" hidden aria-labelledby="resultsTitle">
+      <div class="result-head">
+        <div><p class="phase-label">RESULTS</p><h2 id="resultsTitle" tabindex="-1">Your pocket</h2><p id="resultSummary"></p></div>
+        <div class="result-score"><strong id="scoreValue">—</strong><span>/ 100</span></div>
+      </div>
+      <dl class="metrics" id="metrics"></dl>
+      <div class="chart-section">
+        <h3>Beat placement</h3>
+        <p class="muted">Negative = early · Positive = late · × = missed</p>
+        <canvas id="timingChart" aria-label="Timing error per beat" role="img"></canvas>
+        <label for="inspectBeat" class="sr-only">Inspect beat</label>
+        <input type="range" id="inspectBeat" min="1" max="1" value="1">
+        <p id="beatDetail" class="chart-detail"></p>
+      </div>
+      <div class="chart-section">
+        <h3>Tempo over time</h3>
+        <p class="muted">Local tempo estimates compared with your target.</p>
+        <canvas id="tempoChart" aria-label="Tempo over the silent interval" role="img"></canvas>
+      </div>
+      <form id="submitForm" class="submit-form" hidden>
+        <label for="nickname">Leaderboard nickname</label>
+        <div class="submit-row"><input id="nickname" maxlength="24" placeholder="Your display name" required autocomplete="nickname"><button type="submit" id="submitScore">Post score</button></div>
+        <small>Your nickname and result will be public. Tap timing is used to verify the score.</small>
+        <p id="submitStatus" role="status"></p>
+      </form>
+      <div class="result-actions"><button id="again" type="button" class="primary">Play again</button><button id="settingsBack" type="button" class="secondary">Change settings</button></div>
+    </section>
 
+    <!-- Code by Twin Lakes Web Co. -->
+    <section class="panel records" aria-labelledby="recordsTitle">
+      <div class="records-heading">
+        <h2 id="recordsTitle">Your practice</h2>
+        <div role="group" aria-label="Records view" class="view-switch">
+          <button type="button" id="historyTab" aria-pressed="true">History</button>
+          <button type="button" id="leaderboardTab" aria-pressed="false">Leaderboard</button>
+        </div>
+      </div>
+      <div id="historyView">
+        <div class="record-toolbar"><p id="historySummary" class="muted">No sessions yet.</p><div class="tools"><button type="button" id="exportHistory" class="secondary" disabled>Export CSV</button><button type="button" id="clearHistory" class="quiet" disabled>Clear</button></div></div>
+        <canvas id="historyChart" role="img" aria-label="Recent practice scores" hidden></canvas>
+        <div class="table-scroll"><table id="historyTable" hidden><thead><tr><th>Date</th><th>Difficulty</th><th>BPM</th><th>Score</th><th>Timing error</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+        <p id="historyMessage" role="status" class="muted"></p>
+      </div>
+      <div id="leaderboardView" hidden>
+        <div class="board-controls">
+          <label>Difficulty<select id="boardDifficulty"><option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option><option value="expert">Expert</option></select></label>
+          <label>Tempo<input type="number" id="boardTempo" min="40" max="240" value="100"></label>
+          <label>Period<select id="boardPeriod"><option value="all">All time</option><option value="today">Today (UTC)</option></select></label>
+          <button type="button" id="refreshBoard" class="secondary">Refresh</button>
+        </div>
+        <p id="boardStatus" class="muted" role="status"></p>
+        <div class="table-scroll"><table id="boardTable" hidden><thead><tr><th>Rank</th><th>Player</th><th>Score</th><th>Timing error</th></tr></thead><tbody id="boardRows"></tbody></table></div>
+        <p id="personalRank" class="muted"></p>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Casey Keown · Practice audio stays on your device.</footer>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

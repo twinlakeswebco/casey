@@ -1,0 +1,6 @@
+{
+  "name":"casey-stem-studio","version":"1.0.0","private":true,"type":"module",
+  "scripts":{"dev":"vite","build":"vite build","test":"node --test tests/*.test.mjs","test:browser":"node tests/browser.mjs"},
+  "dependencies":{"react":"19.3.1","react-dom":"19.3.1"},
+  "devDependencies":{"vite":"8.4.5","playwright":"1.66.1"}
+}

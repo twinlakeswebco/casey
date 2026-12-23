@@ -1,0 +1,14 @@
+// <!-- Code by Twin Lakes Web Co. -->
+// Copy to cloudflare.config.ts after creating a dedicated D1 database.
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./index.js" with { type: "cf-worker" };
+export default defineConfig({
+  worker: {
+    name: "pocket-check-leaderboard",
+    entrypoint,
+    compatibilityDate: "2026-12-23",
+    env: {
+      DB: bindings.d1({ id: "<D1_DATABASE_ID>", name: "pocket-check" })
+    }
+  }
+});
