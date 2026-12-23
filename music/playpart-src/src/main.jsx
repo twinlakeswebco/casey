@@ -111,7 +111,7 @@ function App(){
  }
  const locked=!track||!!busy, canImport=!!connection&&!busy&&!track&&!activeJob.current;
  return <>
-  <header className="top"><a href="https://caseykeown.com/music/" className="back"><Icon name="back" size={18}/> Music</a><a href="https://caseykeown.com/" className="wordmark">CASEY KEOWN<span>.</span></a></header>
+  <header className="top"><a href="https://caseykeown.com/music/" className="back"><Icon name="back" size={18}/> Music</a><a href="https://caseykeown.com/" className="wordmark"><img src={import.meta.env.BASE_URL + 'caseykeown-signature-header.webp'} alt="Casey Keown" width={2048} height={758}/></a></header>
   <main className="shell">
    <div className="heading"><div><h1>Stem studio<span>.</span></h1><p>Isolate instruments, change the key and practice at your own pace.</p></div><button className={'connection '+(connection?'online':'')} onClick={()=>setConfigOpen(v=>!v)} disabled={!!busy||!!track}><span className="dot"/>{connection?'Server connected':'Connect server'}<Icon name="link" size={16}/></button></div>
    {configOpen&&<section className="connect-panel" aria-label="Connect PlayPart server">
