@@ -14,6 +14,9 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="importmap">{"imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -44,6 +47,12 @@
   </header>
 
   <main id="main">
+    <div class="drummer">
+      <div class="drummer-stage">
+        <img src="../assets/img/drummer.webp" alt="3D drummer in an orange and green colonial uniform, marching in place" width="960" height="1200">
+      </div>
+      <button class="drummer-toggle" type="button" hidden>Pause</button>
+    </div>
     <h1>Music</h1>
     <p>Listen and follow along at <strong>@caseyinkentucky</strong>.</p>
     <ul class="buttons">
@@ -55,5 +64,6 @@
   <footer class="site-footer">&copy; 2026 Casey Keown</footer>
 
   <script src="../assets/js/menu.js"></script>
+  <script type="module" src="../assets/js/drummer.js"></script>
 </body>
 </html>

@@ -149,6 +149,27 @@ main p a:hover { color: var(--orange-extra-deep); }
 
 .portrait { width: 100%; max-width: 440px; height: auto; margin: -1rem auto 0; }
 
+/* 3D drummer (Music page) */
+.drummer { position: relative; max-width: 400px; margin: -1rem auto 1.5rem; }
+.drummer-stage { position: relative; aspect-ratio: 4 / 5; }
+.drummer-stage img, .drummer-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.drummer-stage canvas { cursor: grab; }
+.drummer-stage canvas:active { cursor: grabbing; }
+.drummer-stage.is-ready img { opacity: 0; }
+.drummer-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border: 0;
+  background: none;
+  color: var(--orange-accessible);
+  font: 600 .9375rem/1.4 Inter, sans-serif;
+  cursor: pointer;
+}
+.drummer-toggle:hover { color: var(--orange-extra-deep); }
+
 .buttons { display: grid; gap: .75rem; max-width: 320px; margin: 0 auto 1.5rem; }
 .button {
   display: block;
