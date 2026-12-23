@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Code by Twin Lakes Web Co. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f3">
+  <meta name="description" content="Test your rhythm: tap along, then keep the tempo when the metronome goes silent.">
+  <title>Pocket Check | Casey Keown</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Code by Twin Lakes Web Co. -->
+  <div class="page">
+    <header class="header">
+      <h1><img src="logo.svg" alt="Casey Keown" class="logo">Pocket Check</h1>
+      <p class="subtitle">Test your rhythmic consistency</p>
+    </header>
+
+    <main class="content">
+      <section class="controls">
+        <div class="difficulty-selector">
+          <label>Difficulty</label>
+          <select id="difficultySelect">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+            <option value="expert">Expert</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+
+        <div class="tempo-control">
+          <label>Tempo (BPM)</label>
+          <input type="range" id="tempoSlider" min="40" max="240" step="1" value="120">
+          <span id="tempoValue">120</span>
+        </div>
+
+        <div class="silence-duration" id="silenceDurationRow">
+          <label>Silence duration</label>
+          <span id="silenceValue">10</span>
+          <small>seconds</small>
+        </div>
+      </section>
+
+      <section class="game-area">
+        <div class="tap-area" id="tapArea">
+          <div class="tap-feedback" id="tapFeedback"></div>
+        </div>
+        <div class="metronome-indicator" id="metronomeIndicator"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Press <kbd>Space</kbd> or tap to begin</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

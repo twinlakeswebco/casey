@@ -1,0 +1,218 @@
+/*! Pocket Check styles — Casey Keown / Twin Lakes Web Co. */
+/*! Code by Twin Lakes Web Co. */
+
+:root {
+  --archivo: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --charcoal: #242323;
+  --cream: #fbf8f3;
+  --orange: #F27A3A;
+  --green: #4A9D28;
+  --orange-light: #F7A777;
+  --green-light: #6EB852;
+  --border: #e2e2e2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--archivo);
+  background: var(--charcoal);
+  color: var(--cream);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Page layout */
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 0.5rem;
+}
+
+.header h1 img.logo {
+  height: 32px;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+.subtitle {
+  color: var(--orange-light);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Controls */
+.controls {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.difficulty-selector label,
+.tempo-control label,
+.silence-duration label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--orange-light);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.difficulty-selector select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: var(--archivo);
+  font-size: 1rem;
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  border-radius: 4px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23F27A3A' viewBox='0 0 16 16'%3E%3Cpath d='M7.25 5.74a.75.75 0 0 1 1.06 0l1.5 2a.75.75 0 0 1-.71.69H2.5a.75.75 0 0 1-.71-.68l1.5-2zm0-8a.75.75 0 0 1 1.06 0l1.5 2a.75.75 0 0 1-.71.69H2.5a.75.75 0 0 1-.71-.68l1.5-2zm8 .75a.75.75 0 0 1-1.06 0l-1.5 2a.75.75 0 0 1 .71.69h2.5a.75.75 0 0 1 .71-.68l-1.5-2zm-8 .75a.75.75 0 0 1 1.06 0l1.5 2a.75.75 0 0 1-.71.69H5a.75.75 0 0 1-.71-.68l1.5-2z'/%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  cursor: pointer;
+}
+
+.difficulty-selector option {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+.tempo-control {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tempo-control input[type="range"] {
+  flex: 1;
+  accent-color: var(--orange);
+}
+
+.tempo-control span {
+  min-width: 4ch;
+  text-align: right;
+}
+
+.silence-duration {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--orange-light);
+}
+
+/* Game area */
+.game-area {
+  position: relative;
+  margin: 2rem 0;
+}
+
+.tap-area {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--charcoal);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.tap-area:hover {
+  border-color: var(--orange);
+}
+
+.tap-feedback {
+  width: 60%;
+  aspect-ratio: 1 / 1;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.1s;
+  pointer-events: none;
+}
+
+.tap-area.tapping .tap-feedback {
+  opacity: 0.4;
+}
+
+.tap-area.tap-correct .tap-feedback {
+  background: var(--green);
+}
+
+.tap-area.tap-early .tap-feedback {
+  background: #e85d43;
+}
+
+.tap-area.tap-late .tap-feedback {
+  background: #f5a623;
+}
+
+.metronome-indicator {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  background: var(--orange);
+  border-radius: 50%;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.5; transform: translateX(-50%) scale(0.8); }
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--orange-light);
+}
+
+.footer kbd {
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin: 0 2px;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .page { padding: 1rem; }
+  .tap-area { border-radius: 4px; }
+  .tempo-control { flex-direction: column; align-items: flex-start; }
+  .tempo-control span { text-align: left; min-width: auto; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .metronome-indicator {
+    animation: none;
+  }
+}
