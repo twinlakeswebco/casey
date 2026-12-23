@@ -74,7 +74,7 @@ function App(){
   }
   const locked=!track||!!busy;
   return <>
-    <header className="top"><a className="back" href="https://caseykeown.com/music/"><Icon name="back"/> Music</a><a className="wordmark" href="https://caseykeown.com/">CASEY KEOWN<span>.</span></a></header>
+    <header className="top"><a className="back" href="https://caseykeown.com/music/"><Icon name="back"/> Music</a><a className="wordmark" href="https://caseykeown.com/"><img src={import.meta.env.BASE_URL + 'caseykeown-signature-header.webp'} alt="Casey Keown" width={2048} height={758}/></a></header>
     <main className="shell">
       <section className="intro"><h1>Audio<br className="mobile-break"/> transposer<span>.</span></h1><p>Change the key of any song without changing its tempo.</p></section>
       <div className="studio">
